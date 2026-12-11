@@ -82,7 +82,7 @@ scene.fog = new THREE.Fog(0xc4d6e4, 220, 1100);
 scene.add(new THREE.HemisphereLight(0xcfe3ff, 0x4a4a3a, 0.35));
 
 const pmrem = new THREE.PMREMGenerator(renderer);
-new RGBELoader().load('/env/kloofendal_43d_clear_1k.hdr', (hdr) => {
+new RGBELoader().load(`${import.meta.env.BASE_URL}env/kloofendal_43d_clear_1k.hdr`, (hdr) => {
   scene.environment = pmrem.fromEquirectangular(hdr).texture;
   scene.environmentIntensity = 0.8;
   hdr.dispose();
@@ -180,10 +180,10 @@ function resetPositions() {
 }
 
 Promise.all([
-  loadBikeTemplate('/models/sport-motorcycle.glb', (p) => setLoad(5 + p * 15, 'Tuning the engine')),
-  loadBikeTemplate('/models/sport-motorcycle-lod.glb'),
-  loadRiderTemplate('/models/rider.glb'),
-  loadRiderTemplate('/models/rider-ai.glb'),
+  loadBikeTemplate(`${import.meta.env.BASE_URL}models/sport-motorcycle.glb`, (p) => setLoad(5 + p * 15, 'Tuning the engine')),
+  loadBikeTemplate(`${import.meta.env.BASE_URL}models/sport-motorcycle-lod.glb`),
+  loadRiderTemplate(`${import.meta.env.BASE_URL}models/rider.glb`),
+  loadRiderTemplate(`${import.meta.env.BASE_URL}models/rider-ai.glb`),
 ]).then(([bike, bikeAI, rider, riderAI]) => {
   bikeTemplate = bike;
   bikeTemplateAI = bikeAI;
@@ -421,7 +421,8 @@ function showMenu() {
 }
 
 function startRace() {
-  adAdapter.show(adAdapter.placements.START_OF_EVENT);
+  // Safe no-op until a portal SDK is selected and integrated.
+  adAdapter.placement('event_start_interstitial');
   audio.init();
   audio.setEnabled(settings.sound);
   audio.resume();

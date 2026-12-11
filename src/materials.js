@@ -22,13 +22,13 @@ function load(url, srgb = false, repeat = null) {
 
 export async function loadMaterials() {
   const [aC, aN, aA, gC, gN, gA] = await Promise.all([
-    load('/textures/asphalt_02_color.webp', true),
-    load('/textures/asphalt_02_normal.webp'),
-    load('/textures/asphalt_02_arm.webp'),
+    load(`${import.meta.env.BASE_URL}textures/asphalt_02_color.webp`, true),
+    load(`${import.meta.env.BASE_URL}textures/asphalt_02_normal.webp`),
+    load(`${import.meta.env.BASE_URL}textures/asphalt_02_arm.webp`),
     // Grass tiles every 4 m across the 4 km ground plane.
-    load('/textures/grass_ground_color.webp', true, 1000),
-    load('/textures/grass_ground_normal.webp', false, 1000),
-    load('/textures/grass_ground_arm.webp', false, 1000),
+    load(`${import.meta.env.BASE_URL}textures/grass_ground_color.webp`, true, 1000),
+    load(`${import.meta.env.BASE_URL}textures/grass_ground_normal.webp`, false, 1000),
+    load(`${import.meta.env.BASE_URL}textures/grass_ground_arm.webp`, false, 1000),
   ]);
 
   const asphalt = new THREE.MeshStandardMaterial({

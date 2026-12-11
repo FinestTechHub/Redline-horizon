@@ -1,38 +1,24 @@
-# Redline Horizon — Round 1 UI/UX update
+# Round 1 — UI/UX polish and deployment foundation
 
-## Visual direction
-Premium motorsport, racing orange, charcoal and warm white. The riding camera and game-world visuals are intentionally unchanged in this round.
+## Changed
+- Refined the existing orange motorsport visual system and strengthened typography and hierarchy.
+- Improved the start menu, metadata chips, primary/secondary buttons, focus-visible states, results panel and loading progress styling.
+- Improved mobile menu fit, safe-area spacing, landscape layout, touch control sizing and panel scrolling.
+- Tightened HUD styling while keeping the central road clear.
+- Added reduced-motion support.
+- Made HTML, HDR, model and texture URLs work from the Vite base path.
+- Added an inert `src/adAdapter.js` with named event-start, between-events and rewarded-retry placements. It does not load an SDK, show ads, pause the game or change gameplay.
+- Added a GitHub Actions workflow that builds the Vite app and deploys `dist/` to GitHub Pages at `/Redline-horizon/`.
 
-## Changed files
-- `index.html`: Reworked menu, pause, results, loading card and HUD markup. Existing JavaScript element IDs are preserved. Added accessible labels, clearer telemetry labels, compact race metadata and stronger menu hierarchy. Vinish CC BY 4.0 credit remains visible.
-- `src/style.css`: Replaced the previous visual system with a consistent motorsport design. Added phone safe-area handling, thumb-sized touch targets, compact non-wrapping race chips, focus states, reduced-motion handling and opaque overlays. No `backdrop-filter`, external font fetch, or new visual asset.
-- `src/main.js`: Imported the inert ad adapter and invoked its start-of-event placement. Existing race flow and gameplay logic were otherwise left unchanged.
-- `src/adAdapter.js`: Added a portal-neutral, no-op adapter with `start-of-event`, `between-events`, and `rewarded-retry` placements plus a banner-free stub. No SDK or network calls.
+## Intentionally unchanged
+- Four-lap race and 3-2-1-GO grid start.
+- Four AI opponents and their existing behaviour.
+- Fixed 1/60-second physics accumulator.
+- Approved off-track crash rule, penalty and respawn.
+- Motorcycle, rider, track, scenery, audio and effects logic.
+- Track assist behaviour.
+- No portal SDKs or live ad integrations.
 
-## Checks performed
-- `node --check` passed for `src/main.js`, `src/adAdapter.js`, and `src/physics.js`.
-- HTML ID audit: no duplicate IDs; all IDs referenced by `getElementById` in `src/main.js` exist in `index.html`.
-- CSS brace balance: passed.
-- `npm install --no-audit --no-fund` timed out.
-- `npm ci --offline --ignore-scripts --no-audit --no-fund` could not complete because the npm cache lacks `wrap-ansi@7.0.0`.
-- `npm run build` could not run: Vite is unavailable (`sh: vite: not found`).
-- Browser/Playwright and real-phone verification remain open. Do not treat the round as build-verified until dependencies install and the build/tests pass.
-
-## Known problems register (from CHATGPT_HANDOFF.md)
-1. Riding feel / steering rate / lean lag / tyre rotation: OPEN — not changed in Round 1.
-2. Vinish bike mesh handlebars integrated into body: OPEN — not changed.
-3. Rider shared body / hand-posed legs / helmet line: OPEN — not changed.
-4. Environment realism: OPEN — not changed.
-5. UI polish: PARTLY FIXED — visual hierarchy, menu/pause/results/loading, HUD layout, touch targets and safe areas redesigned; phone screenshot verification remains open.
-6. Chase camera comfort: OPEN — not changed.
-7. Event length: OPEN — four laps preserved; no decision made.
-8. Phone performance: OPEN — no real-device measurement; no heavy assets or blur added.
-9. AI pace after physics changes: OPEN — physics/course unchanged, so no new AI pace test was required.
-
-## Protected constraints
-- Four laps retained.
-- Crash rule and race flow untouched.
-- Fixed-step physics implementation untouched.
-- No platform SDKs or runtime network dependencies added.
-- Vinish CC BY 4.0 credit retained in the menu.
-- No backdrop blur or new image/font assets added.
+## Validation
+- Original source archive inspected: 72 ZIP entries, including all game modules, package manifests, models, textures, HDR and tools.
+- All project JavaScript files pass `node --check` syntax validation. `npm ci` could not complete in this environment (dependency install timed out), so the Vite production build and browser flow were not verified here. Final real-phone testing remains outstanding.
