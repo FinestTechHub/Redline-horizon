@@ -1,0 +1,38 @@
+// Start-to-finish flow check: menu → Start → countdown → GO → throttle → pause → resume.
+// Usage: node tools/flow.mjs [url] [outPrefix] [w] [h] [mobile]
+import { chromium } from 'playwright';
+const [,, url = 'http://127.0.0.1:4173/', out = 'reports/flow', w = '1280', h = '760', mobile = ''] = process.argv;
+const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
+const ctx = await browser.newContext({ viewport: { width: +w, height: +h }, isMobile: mobile === 'mobile', hasTouch: mobile === 'mobile', deviceScaleFactor: 1 });
+const page = await ctx.newPage();
+const errs = [];
+page.on('pageerror', (e) => errs.push('PE ' + String(e)));
+page.on('console', (m) => { if (m.type() === 'error') errs.push('CE ' + m.text()); });
+await page.goto(url);
+await page.waitForSelector('#loading.hidden', { state: 'attached', timeout: 300000 });
+await page.waitForSelector('#menu.show', { timeout: 20000 });
+await page.waitForTimeout(1500);
+const st0 = await page.evaluate(() => __phase0.state());
+console.log('menu shown, state', JSON.stringify(st0));
+await page.screenshot({ path: `${out}_menu.png`, timeout: 240000 });
+await page.click('#startBtn');
+await page.waitForTimeout(1200);
+console.log('after start', JSON.stringify(await page.evaluate(() => __phase0.state())));
+await page.screenshot({ path: `${out}_grid.png`, timeout: 240000 });
+await page.waitForFunction(() => __phase0.state().phase === 'go', null, { timeout: 420000, polling: 500 });
+console.log('GO reached', JSON.stringify(await page.evaluate(() => __phase0.state())));
+await page.keyboard.down('KeyW');
+await page.waitForTimeout(3500);
+const mid = await page.evaluate(() => ({ body: __phase0.body(), st: __phase0.state() }));
+console.log('racing', JSON.stringify(mid));
+await page.screenshot({ path: `${out}_race.png`, timeout: 240000 });
+await page.keyboard.press('KeyP');
+await page.waitForTimeout(300);
+console.log('paused', JSON.stringify(await page.evaluate(() => __phase0.state())));
+await page.screenshot({ path: `${out}_pause.png`, timeout: 240000 });
+await page.keyboard.press('KeyP');
+await page.keyboard.up('KeyW');
+await page.waitForTimeout(300);
+console.log('resumed', JSON.stringify(await page.evaluate(() => __phase0.state())));
+console.log('errors', errs.slice(0, 8));
+await browser.close();

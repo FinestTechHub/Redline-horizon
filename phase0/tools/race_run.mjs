@@ -1,0 +1,22 @@
+// Starts a race, holds gas until the bike reaches speed, then steers left for a moment and takes a screenshot.
+import { chromium } from 'playwright';
+const out = process.argv[2] || 'reports/r5_race';
+const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox'] });
+const page = await browser.newPage({ viewport: { width: 1280, height: 760 } });
+const errs = [];
+page.on('pageerror', (e) => errs.push(String(e)));
+await page.goto('http://127.0.0.1:4173/');
+await page.waitForSelector('#menu.show', { timeout: 300000 });
+console.log('wheels', JSON.stringify(await page.evaluate(() => __phase0.wheels())));
+await page.click('#startBtn');
+await page.waitForFunction(() => __phase0.state().phase === 'go', null, { timeout: 420000, polling: 500 });
+await page.keyboard.down('KeyW');
+await page.waitForFunction(() => (__phase0.body()?.v ?? 0) > 22, null, { timeout: 600000, polling: 500 });
+await page.keyboard.down('KeyA');
+await page.waitForFunction(() => Math.abs(__phase0.body()?.lean ?? 0) > 0.3, null, { timeout: 300000, polling: 300 });
+console.log('mid-corner', JSON.stringify(await page.evaluate(() => __phase0.body())));
+await page.screenshot({ path: `${out}_lean.png`, timeout: 240000 });
+await page.keyboard.up('KeyA');
+await page.waitForTimeout(500);
+console.log('errors', errs.slice(0, 5));
+await browser.close();

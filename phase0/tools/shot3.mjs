@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+const [,, url, out] = process.argv;
+const browser = await chromium.launch({ args: ['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--no-sandbox'] });
+const page = await browser.newPage({ viewport: { width: 960, height: 600 } });
+await page.goto(url);
+await page.waitForSelector('#loading.hidden', { state: 'attached', timeout: 150000 });
+await page.addStyleTag({ content: '#topbar,#hud,#lapbar,#touch{display:none!important}' });
+await page.waitForTimeout(1200);
+await page.screenshot({ path: out });
+await browser.close();

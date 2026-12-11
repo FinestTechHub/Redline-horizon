@@ -1,0 +1,7 @@
+Redline Horizon (working title) - credits
+
+Motorcycle model: "Sport Motorcycle" by Vinish (vinish.dev), licensed CC BY 4.0.
+  Original design, no real makes or logos. Changes: optimized and simplified for the web.
+Rider model: Guitarist, Grab3D, CC0 (guitar removed, rider re-rigged for the bike).
+Terrain and materials: Poly Haven, CC0 (asphalt, grass, sky HDRI).
+Riders, teams, liveries and tracks: original.
