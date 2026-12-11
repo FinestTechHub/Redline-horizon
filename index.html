@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#101317" />
+    <meta name="description" content="Redline Horizon — a premium motorcycle racing experience." />
+    <title>Redline Horizon · World 1</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="stage" aria-label="Motorcycle racing circuit"></div>
+
+    <!-- Compact race HUD. All chips stay on one line and away from the road centre. -->
+    <div id="topbar">
+      <div class="tl">
+        <button id="pauseBtn" class="icon-btn" aria-label="Pause race" title="Pause race">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+        </button>
+        <div id="eventTag"><span>WORLD 01</span><i>·</i><span>THE CIRCUIT</span></div>
+      </div>
+      <div class="tr">
+        <div id="posChip" aria-label="Race position"><span class="chip-label">POS</span><span id="pos">1</span><span id="posof">/ 5</span></div>
+        <div id="lapInfo">LAP <b id="lapno">1</b><span id="lapof">/ 4</span></div>
+      </div>
+    </div>
+    <div id="lapbar"><div id="lapfill"></div></div>
+
+    <div id="hud" aria-label="Riding telemetry">
+      <div id="readout"><span id="spd">0</span><span id="unit">KM/H</span></div>
+      <div class="row">
+        <span id="gear">G1</span>
+        <span id="pill" data-s="road"><i></i><span id="surface">On track</span></span>
+      </div>
+    </div>
+
+    <div id="countdown" data-go="0" aria-live="assertive"></div>
+    <div id="banner" role="status" aria-live="polite"><span id="bannerText"></span></div>
+    <div id="hint" aria-live="polite"></div>
+
+    <!-- Touch controls: corner anchored, with the centre of the road unobstructed. -->
+    <div id="touch" aria-label="Touch riding controls">
+      <div class="pad left">
+        <button data-key="KeyA" aria-label="Steer left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button data-key="KeyD" aria-label="Steer right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="pad right">
+        <button data-key="KeyS" aria-label="Brake" class="brake"><span>BRAKE</span></button>
+        <button data-key="KeyW" aria-label="Accelerate" class="gas"><span>GAS</span></button>
+      </div>
+    </div>
+
+    <!-- Main menu -->
+    <div id="menu" class="overlay menu" role="dialog" aria-modal="true" aria-label="Main menu">
+      <div class="scrim"></div>
+      <div class="card">
+        <div class="menu-topline"><span class="kicker">WORLD 01 <i> / </i> EVENT 01</span><span class="status-mark"><i></i> RACE SERIES</span></div>
+        <div class="brand-lockup"><div class="brand-mark">RH<span>01</span></div><h1 class="brand">REDLINE<span>HORIZON</span></h1></div>
+        <p class="tagline">Own the line. Control the horizon.</p>
+        <div class="meta"><span><b>01</b> CIRCUIT</span><span><b>04</b> LAPS</span><span><b>05</b> RIDERS</span></div>
+        <button id="startBtn" class="btn primary"><span>Start race</span><b aria-hidden="true">↗</b></button>
+        <div class="settings-row">
+          <button id="soundBtn" class="btn ghost">Sound: On</button>
+          <button id="assistBtn" class="btn ghost">Track assist: Off</button>
+          <button id="helpBtn" class="btn ghost">Controls</button>
+        </div>
+        <div id="help" class="help">
+          <div><b>DESKTOP</b><span>W accelerate · S brake · A / D steer · P pause</span></div>
+          <div><b>PHONE</b><span>Steer left · accelerate and brake right</span></div>
+          <div><b>TRACK ASSIST</b><span>Off is the full challenge. Easy gently helps only when you are not steering.</span></div>
+          <div><b>OFF TRACK</b><span>Grass and gravel slow you down. A sustained high-speed excursion can cause a crash and 3-second penalty.</span></div>
+        </div>
+        <div class="menu-footer"><span class="build-label">REDLINE HORIZON <i>·</i> WORLD 01</span><p class="credits">Motorcycle model by Vinish, CC BY 4.0. Riders, teams and tracks are original.</p></div>
+      </div>
+    </div>
+
+    <!-- Pause -->
+    <div id="pause" class="overlay" role="dialog" aria-modal="true" aria-label="Race paused">
+      <div class="panel">
+        <div class="panel-emblem">Ⅱ</div>
+        <div class="kicker">RACE CONTROL <i> / </i> PAUSED</div>
+        <h2>Take a breath.</h2>
+        <p class="panel-subtitle">Your position is being held.</p>
+        <button id="resumeBtn" class="btn primary"><span>Resume race</span><b aria-hidden="true">↗</b></button>
+        <button id="restartBtn" class="btn ghost">Restart event</button>
+        <button id="pauseMenuBtn" class="btn text-btn">Return to main menu</button>
+      </div>
+    </div>
+
+    <!-- Finish -->
+    <div id="results" class="overlay" role="dialog" aria-modal="true" aria-label="Race results">
+      <div class="panel results-panel">
+        <div class="kicker">WORLD 01 <i> / </i> OFFICIAL CLASSIFICATION</div>
+        <div id="resPos" class="bigpos">P1</div>
+        <div class="result-caption">FINISH POSITION</div>
+        <div id="resTime" class="time">0:00.00</div>
+        <div id="resNote" class="note"></div>
+        <ol id="resultsList"></ol>
+        <div class="row">
+          <button id="againBtn" class="btn primary">Race again</button>
+          <button id="resultsMenuBtn" class="btn ghost">Main menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div id="loading" role="status" aria-live="polite">
+      <img id="poster" src="/poster.jpg" alt="" />
+      <div class="scrim"></div>
+      <div class="card">
+        <div class="load-brand"><span class="brand-mark">RH<span>01</span></span><span class="kicker">WORLD 01 <i> / </i> INITIALISING</span></div>
+        <div class="title">REDLINE <span>HORIZON</span></div>
+        <div class="load-meta"><span>RACE SYSTEMS</span><span>·</span><span>STANDBY</span></div>
+        <div class="bar"><div id="loadbar"></div></div>
+        <div id="loadtxt">Starting engine</div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
